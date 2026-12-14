@@ -221,6 +221,145 @@
   color: var(--tinta-suave);
 }
 
+/* ---------- Perfiles locales de demostración ---------- */
+.selector-perfiles__encabezado {
+  margin-bottom: 28px;
+}
+
+.selector-perfiles h1,
+.perfil-docente h1 {
+  margin-bottom: 10px;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  line-height: 1.15;
+}
+
+.selector-perfiles__encabezado > p:last-child,
+.perfil-docente__panel > p:not(.perfil-etiqueta) {
+  color: var(--tinta-suave);
+}
+
+.selector-perfiles__lista,
+.perfil-formulario,
+.perfil-docente__panel {
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+  background: #fff;
+}
+
+.selector-perfiles__lista {
+  margin-bottom: 20px;
+}
+
+.selector-perfiles h2 {
+  font-size: 1.3rem;
+}
+
+.selector-perfiles__lista ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.perfil-opcion {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid var(--borde);
+  border-radius: 10px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.perfil-opcion:hover {
+  border-color: var(--tinta);
+}
+
+.perfil-opcion__nombre {
+  font-weight: 700;
+}
+
+.perfil-opcion__rol {
+  color: var(--tinta-suave);
+}
+
+.perfil-opcion__accion {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-weight: 700;
+}
+
+.perfil-formulario label {
+  margin-bottom: -10px;
+  font-weight: 700;
+}
+
+.perfil-formulario input,
+.perfil-formulario select {
+  width: 100%;
+  min-height: 50px;
+  padding: 8px 12px;
+  border: 2px solid var(--borde);
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+}
+
+.perfil-formulario .boton {
+  justify-self: start;
+  margin-top: 4px;
+}
+
+.selector-perfiles__nota {
+  margin-top: 18px;
+  color: var(--tinta-suave);
+  font-size: 0.95rem;
+}
+
+.perfil-activo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: -16px 0 24px;
+  padding: 8px 14px;
+  border-left: 5px solid var(--tinta);
+  background: #fff;
+}
+
+.perfil-activo__rol {
+  margin-left: 8px;
+  color: var(--tinta-suave);
+}
+
+.aviso-almacenamiento {
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border: 2px solid var(--revisar);
+  border-radius: 8px;
+  background: var(--revisar-fondo);
+  color: var(--revisar);
+}
+
+.perfil-docente__panel {
+  justify-items: start;
+  gap: 16px;
+}
+
+.perfil-etiqueta {
+  color: var(--tinta-suave);
+  font-weight: 700;
+}
+
 @media (max-width: 560px) {
   .indice__fila {
     grid-template-columns: 44px 1fr;
@@ -238,6 +377,19 @@
     align-items: center;
     gap: 10px;
     margin-top: 6px;
+  }
+
+  .perfil-opcion {
+    grid-template-columns: 1fr;
+  }
+
+  .perfil-opcion__accion {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .perfil-activo {
+    align-items: flex-start;
   }
 }
 

@@ -1,7 +1,15 @@
 import { EJES } from '../data/ejercicios.js';
 import Cuadritos from './Cuadritos.jsx';
 
-export default function Inicio({ dominados, ejercicios: todos, onElegirEje, onPracticaMixta }) {
+export default function Inicio({
+  perfil,
+  errorAlmacenamiento,
+  dominados,
+  ejercicios: todos,
+  onElegirEje,
+  onPracticaMixta,
+  onCambiarPerfil,
+}) {
   return (
     <main className="pagina inicio">
       <header className="inicio__encabezado">
@@ -12,6 +20,21 @@ export default function Inicio({ dominados, ejercicios: todos, onElegirEje, onPr
           estuvo el error para que lo intentes otra vez.
         </p>
       </header>
+
+      {errorAlmacenamiento && (
+        <p className="aviso-almacenamiento" role="alert">{errorAlmacenamiento}</p>
+      )}
+      {perfil && (
+        <div className="perfil-activo">
+          <p>
+            Practicando como <strong>{perfil.nombre}</strong>
+            <span className="perfil-activo__rol">Estudiante</span>
+          </p>
+          <button type="button" className="boton boton--texto" onClick={onCambiarPerfil}>
+            Cambiar perfil
+          </button>
+        </div>
+      )}
 
       <ul className="indice">
         {EJES.map((eje) => {
